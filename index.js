@@ -51,6 +51,42 @@ app.get('/', (req, res) => {
     res.send('Neurodiag API is running secure. Ready for Vercel/Render.');
 });
 
+// Privacy Policy Endpoint
+app.get('/privacy', (req, res) => {
+    const html = `
+    <!DOCTYPE html>
+    <html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Neurodiag - Gizlilik Politikası</title>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+            h1, h2 { color: #0A0E21; }
+            p { margin-bottom: 15px; }
+        </style>
+    </head>
+    <body>
+        <h1>Neurodiag - Gizlilik Politikası</h1>
+        <p><strong>Son Güncelleme:</strong> 7 Haziran 2026</p>
+        
+        <h2>1. Toplanan Veriler</h2>
+        <p>Neurodiag uygulaması, temel işlevlerini yerine getirebilmek için aracınızın OBD2 portundan sensör ve arıza kodu (DTC) verilerini okur. Bu işlem için uygulamanın Bluetooth izinlerine ve Google Android politikaları gereği Konum (Location) izinlerine ihtiyacı vardır. Uygulamamız kesinlikle GPS konumunuzu takip etmez veya kaydetmez; Konum izni sadece Bluetooth cihazlarını (OBD dongle) tarayabilmek için teknik bir zorunluluktur.</p>
+
+        <h2>2. Verilerin Kullanımı ve Yapay Zeka İşlemi</h2>
+        <p>Aracınızdan okunan arıza kodları (DTC) ve arıza açıklamaları, size mekanik tavsiyeler verebilmek amacıyla güvenli API altyapımız üzerinden yapay zeka sunucularına iletilir. Bu işlem sırasında adınız, telefon numaranız, e-posta adresiniz veya şahsi kimlik bilgileriniz <strong>toplanmaz, kaydedilmez ve iletilmez</strong>. Yapay zekaya gönderilen tek şey aracın arıza kodudur.</p>
+
+        <h2>3. Üçüncü Taraf Paylaşımı</h2>
+        <p>Kullanıcı verileriniz veya araç teşhis geçmişiniz hiçbir reklam şirketine veya üçüncü şahsa satılmaz. İletilen veriler sadece anlık teşhis üretimi için kullanılır ve sistemlerimizde kalıcı olarak depolanmaz.</p>
+
+        <h2>4. İletişim</h2>
+        <p>Gizlilik politikamızla ilgili sorularınız için geliştirici ekibimizle Google Play Store üzerindeki iletişim adresinden irtibata geçebilirsiniz.</p>
+    </body>
+    </html>
+    `;
+    res.send(html);
+});
+
 // Vercel için veya standart port
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
