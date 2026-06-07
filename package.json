@@ -1,0 +1,15 @@
+{
+  "name": "neurodiag-api",
+  "version": "1.0.0",
+  "description": "Secure backend for Neurodiag to hide Gemini API key",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.11.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}
